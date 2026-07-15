@@ -1,0 +1,555 @@
+/* ==========================================
+   My English Journey 2026 Spring
+   File: css/style.css
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        "Trebuchet MS",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    color: #333;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff8d8 0%,
+            #eaf7ff 50%,
+            #ffe8f2 100%
+        );
+
+    padding: 30px 0;
+}
+
+/* ==============================
+   Main Container
+============================== */
+
+.container {
+    width: 90%;
+    max-width: 720px;
+
+    margin: 20px auto;
+
+    padding: 45px;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 4px solid #ffffff;
+    border-radius: 28px;
+
+    box-shadow:
+        0 16px 40px rgba(61, 77, 113, 0.16);
+}
+
+/* ==============================
+   Header
+============================== */
+
+.page-header {
+    text-align: center;
+}
+
+h1 {
+    color: #5367d8;
+
+    font-size: 42px;
+    line-height: 1.25;
+
+    margin-bottom: 8px;
+}
+
+h2 {
+    color: #f08aaf;
+
+    font-size: 26px;
+
+    margin-bottom: 22px;
+}
+
+.subtitle {
+    max-width: 550px;
+
+    margin: 0 auto 32px;
+
+    color: #666;
+
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* ==============================
+   Search Area
+============================== */
+
+.search-box {
+    display: flex;
+
+    justify-content: center;
+    align-items: stretch;
+
+    gap: 12px;
+
+    max-width: 520px;
+
+    margin: 0 auto 18px;
+}
+
+.search-box input {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 15px 18px;
+
+    font-size: 18px;
+
+    color: #333;
+
+    background: #ffffff;
+
+    border: 2px solid #d9def7;
+    border-radius: 14px;
+
+    transition:
+        border-color 0.25s,
+        box-shadow 0.25s;
+}
+
+.search-box input::placeholder {
+    color: #aaa;
+}
+
+.search-box input:focus {
+    outline: none;
+
+    border-color: #6376e5;
+
+    box-shadow:
+        0 0 0 4px rgba(99, 118, 229, 0.12);
+}
+
+.search-box button {
+    padding: 15px 28px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6376e5,
+            #5262cc
+        );
+
+    border: none;
+    border-radius: 14px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 14px rgba(82, 98, 204, 0.22);
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        opacity 0.2s;
+}
+
+.search-box button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 9px 18px rgba(82, 98, 204, 0.28);
+}
+
+.search-box button:active {
+    transform: translateY(0);
+}
+
+.search-box button:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.6;
+
+    transform: none;
+}
+
+/* ==============================
+   Loading Status
+============================== */
+
+.loading-status {
+    text-align: center;
+
+    color: #777;
+
+    font-size: 14px;
+
+    margin-bottom: 24px;
+}
+
+/* ==============================
+   Result Area
+============================== */
+
+.result {
+    display: none;
+
+    width: 100%;
+}
+
+.result.show {
+    display: block;
+
+    animation: resultFadeIn 0.45s ease;
+}
+
+@keyframes resultFadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* ==============================
+   Result Card
+============================== */
+
+.result-card {
+    position: relative;
+
+    overflow: hidden;
+
+    text-align: center;
+
+    padding: 38px 34px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fffef7 0%,
+            #ffffff 100%
+        );
+
+    border: 3px solid #ffe27a;
+    border-radius: 24px;
+
+    box-shadow:
+        0 12px 28px rgba(93, 75, 30, 0.10);
+}
+
+.result-card::before {
+    content: "★";
+
+    position: absolute;
+
+    top: 12px;
+    left: 18px;
+
+    color: #ffd54a;
+
+    font-size: 28px;
+
+    transform: rotate(-15deg);
+}
+
+.result-card::after {
+    content: "★";
+
+    position: absolute;
+
+    top: 16px;
+    right: 20px;
+
+    color: #ff9fc2;
+
+    font-size: 24px;
+
+    transform: rotate(15deg);
+}
+
+/* Student Name */
+
+.student-name {
+    color: #5262cc;
+
+    font-size: 42px;
+    line-height: 1.3;
+
+    margin-bottom: 30px;
+}
+
+/* Section Title */
+
+.section-title {
+    color: #666;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    letter-spacing: 0.5px;
+
+    margin-bottom: 8px;
+}
+
+/* ==============================
+   Presentation Grade
+============================== */
+
+.grade {
+    display: inline-block;
+
+    min-width: 155px;
+
+    margin: 4px auto 30px;
+
+    padding: 10px 24px;
+
+    font-size: 88px;
+    font-weight: 900;
+    line-height: 1.1;
+
+    color: #ffd400;
+
+    background: rgba(255, 255, 255, 0.78);
+
+    border-radius: 25px;
+
+    text-shadow:
+        2px 2px 0 #ffffff,
+        4px 4px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* SpongeBob Yellow */
+
+.grade-aplus {
+    color: #f5c400;
+
+    background: #fff5a8;
+}
+
+/* Patrick Pink */
+
+.grade-a {
+    color: #f06fa5;
+
+    background: #ffe0ec;
+}
+
+/* Squidward Blue */
+
+.grade-bplus {
+    color: #45a9c9;
+
+    background: #dff6fc;
+}
+
+/* Mr. Krabs Red */
+
+.grade-b {
+    color: #e84e4e;
+
+    background: #ffe1df;
+}
+
+/* Other Grade */
+
+.grade-default {
+    color: #6974c9;
+
+    background: #eceeff;
+}
+
+/* ==============================
+   Stickers
+============================== */
+
+.sticker-area {
+    margin-bottom: 32px;
+}
+
+.sticker-display {
+    color: #dda800;
+
+    font-size: 52px;
+    font-weight: bold;
+    line-height: 1.5;
+
+    margin-top: 5px;
+
+    word-break: break-word;
+}
+
+/* ==============================
+   Message Card
+============================== */
+
+.comment-box {
+    position: relative;
+
+    margin-top: 12px;
+
+    padding: 28px 26px;
+
+    text-align: left;
+
+    background: #fff8c9;
+
+    border: 2px dashed #efc94f;
+    border-radius: 20px;
+
+    box-shadow:
+        0 7px 16px rgba(134, 110, 26, 0.10);
+}
+
+.comment-box h3 {
+    text-align: center;
+
+    color: #d58a28;
+
+    font-size: 22px;
+
+    margin-bottom: 14px;
+}
+
+.comment-box p {
+    color: #4b4b4b;
+
+    font-size: 21px;
+    line-height: 1.9;
+
+    white-space: pre-line;
+}
+
+/* ==============================
+   Error Messages
+============================== */
+
+.error-card {
+    text-align: center;
+
+    padding: 28px;
+
+    background: #fff3f3;
+
+    border: 2px solid #ffc4c4;
+    border-radius: 18px;
+}
+
+.error-card h2 {
+    color: #df4c4c;
+
+    font-size: 25px;
+
+    margin-bottom: 10px;
+}
+
+.error-card p {
+    color: #666;
+
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* ==============================
+   Mobile
+============================== */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 10px 0 25px;
+    }
+
+    .container {
+        width: calc(100% - 28px);
+
+        margin: 10px auto;
+
+        padding: 28px 20px;
+
+        border-radius: 22px;
+    }
+
+    h1 {
+        font-size: 33px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+
+        margin-bottom: 25px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box input,
+    .search-box button {
+        width: 100%;
+    }
+
+    .result-card {
+        padding: 32px 20px;
+    }
+
+    .student-name {
+        font-size: 34px;
+
+        margin-bottom: 25px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    .grade {
+        min-width: 130px;
+
+        font-size: 70px;
+
+        margin-bottom: 25px;
+    }
+
+    .sticker-display {
+        font-size: 42px;
+    }
+
+    .comment-box {
+        padding: 24px 20px;
+    }
+
+    .comment-box h3 {
+        font-size: 20px;
+    }
+
+    .comment-box p {
+        font-size: 18px;
+    }
+
+}
